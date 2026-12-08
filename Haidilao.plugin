@@ -1,0 +1,12 @@
+#!name=海底捞去广告
+#!desc=去掉开屏广告与首页轮播/底部广告位
+#!author=杏九
+#!tag=去广告
+#!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a9/13/e0/a913e089-473d-275f-7b8c-fb7a886485a3/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg
+#!loon_version=3.5.3(1014)
+
+[Rewrite]
+request if ${url} ~= /^https:\/\/superapp\.kiwa-tech\.com\/app\/ads\/selectList/ then reject_dict({"success":true,"msg":null,"code":"ok","data":[]})
+
+[MitM]
+hostname = superapp.kiwa-tech.com
